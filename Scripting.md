@@ -23,7 +23,7 @@ Warning: Functions and classes can be overwritten by the user using LUA scriptin
 > * [PrecipitationDomain](#precipitationdomain)
 > * [HeatTreatment](#heattreatment)
 > * [HeatTreatmentSegment](#heattreatmentsegment)
-- Scripting examples
+- [Scripting examples](#scripting-examples)
 
 ## Base functions
 Please refer to the documentation for a complete list of all base functions that are available.
@@ -177,4 +177,77 @@ element = Element:new {Name = "AL"}
 #### HeatTreatmentSegment
 
 ## Scripting examples
-#### S
+<details>
+<summary>Configure databases</summary>
+
+```lua
+
+--Create a new framework object
+framework = Framework:new{}
+
+-- set database file path
+framework.configuration.Thermodynamic_database= "C:\Program Files\MatCalc 6\database\thermodynamic\mob.ddb"
+framework.configuration.Physical_database= "C:\Program Files\MatCalc 6\database\physical\mob.ddb"
+framework.configuration.Mobility_database = "C:\Program Files\MatCalc 6\database\diffusion\mob.ddb"
+
+-- Save configuration
+framework.configuration:save()
+
+-- IMPORTANT: Save elements and phase into local database, if the database 
+get_elementNames()
+get_phaseNames()
+
+```
+
+</details>
+
+<details>
+<summary>Scheil simulation</summary>
+
+```lua
+-- Create a project object
+project = Project:new{Name = "Equilibrium example"}
+project:select_elements("al mg")
+project:set_reference_element("al")
+
+-- Create a new case
+case = Case:new{Name = "This is a new case"}
+project:add_case(case) -- Add case to project.
+project.cases[1]:select_phases("LIQUID FCC_A1")
+project.cases[1]:set_composition("")
+project:save()
+
+-- Scheil configuration
+case.ScheilConfiguration.StartTemperature = 700
+case.ScheilConfiguration.EndTemperature = 25
+case.ScheilConfiguration.StepSize = 1
+case.ScheilConfiguration.Min_Liquid_Fraction = 0.01
+
+depPhase = Phase:new{Name="LIQUID"}
+case.ScheilConfiguration.DependentPhase = depPhase.ID
+case.ScheilConfiguration:save()
+
+-- run scheil simulation
+case.ScheilConfiguration:run()
+
+```
+
+</details>
+
+<details>
+<summary>Equilibrium simulation</summary>
+
+```lua
+
+```
+
+</details>
+
+<details>
+<summary>Precipitation kinetics</summary>
+
+```lua
+
+```
+
+</details>
