@@ -12,6 +12,7 @@ Warning: Functions and classes can be overwritten by the user using LUA scriptin
 
 - [Base functions](#base-classes)
 - [Base classes](#base-classes)
+> * [AMRange](#amrange)
 > * [Project](#base-classes)
 > * [Elements](#elements)
 > * [ActivePhases](#activepahses)
@@ -29,6 +30,8 @@ Warning: Functions and classes can be overwritten by the user using LUA scriptin
 Please refer to the documentation for a complete list of all base functions that are available.
 
 ## Base classes
+#### AMRange
+
 #### Project
 The project level is the highest level of the hierarchy, any modification on this level will cause all lower nodes to reset and delete al dependent data, since the configuration on the top level changed, all dependent nodes need to restart the simulation.
 
