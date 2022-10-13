@@ -286,3 +286,92 @@ case.ScheilConfiguration:run()
 ```
 
 </details>
+<details>
+<summary>Create cases from templated case</summary>
+
+```lua
+require"AMFramework"
+
+-- create a project object
+local project = Project:new{Name = "Project_Case_Creator"}
+project:clear() -- Warning: Removes all related data!
+project:select_elements("al mg si ti fe va")
+project:set_reference_element("al")
+project:save()
+
+-- create range objects for element compositions in case level
+local range_01 = AMRange:new{}
+range_01:add_range("1-3:1")
+range_01:add_range(25)
+
+local range_02 = AMRange:new{}
+range_02:add_range("5-11:2")
+range_02:add_range(55)
+
+-- create a case and use it as a template
+local caseTemplate = Case:new{Name = ""}
+caseTemplate:set_phases_ByName("LIQUID FCC_A1")
+caseTemplate:set_element_composition_from_project(project)
+caseTemplate:find_composition_ByName("mg").value = 5.0
+caseTemplate:find_composition_ByName("si").value = 5.0
+caseTemplate:find_composition_ByName("ti").value = range_02
+caseTemplate:find_composition_ByName("fe").value = range_01
+caseTemplate:find_composition_ByName("va").value = 0
+
+-- You can optionally configure all other parameters (scheil/equilibrium calculations, heat treatment, other)
+-- Scheil configuration
+caseTemplate.ScheilConfiguration.StartTemperature = 700
+caseTemplate.ScheilConfiguration.EndTemperature = 25
+caseTemplate.ScheilConfiguration.StepSize = 1
+caseTemplate.ScheilConfiguration.Min_Liquid_Fraction = 0.01
+
+-- Define precipitation domain
+local thermodynamicMatrixPhase = Phase:new{Name="FCC_A1"}
+local domainTemplate = PrecipitationDomain:new{}
+domainTemplate.IDPhase = thermodynamicMatrixPhase.ID
+domainTemplate.VacancyEvolutionModel = "set evolution model here"
+domainTemplate.ConsiderExVa = 1
+domainTemplate.ExcessVacancyEfficiency = 1.0
+domainTemplate.InitialGrainDiameter = 100.0e-6
+domainTemplate.EquilibriumDiDe = 1.0e11
+domainTemplate.Name = "Domainy"
+caseTemplate.precipitationDomain = domainTemplate
+
+-- Define heat treatment
+heatTreatment_01 = HeatTreatment:new{}
+heatTreatment_01.StartTemperature = 537
+
+-- Create ranges for the heat treatment temperature values
+local range_hts1 = AMRange:new{}
+range_hts1:add_range(25)
+range_hts1:add_range(50)
+range_hts1:add_range(100)
+
+local range_hts2 = AMRange:new{}
+range_hts2:add_range("150-200:25")
+range_hts2:add_range(250)
+range_hts2:add_range("262-265:1")
+
+
+hts1 = HeatTreatmentSegment:new{ EndTemperature = range_hts1, 
+                                 TemperatureGradient = 90}
+
+hts2 = HeatTreatmentSegment:new{ EndTemperature = range_hts2, 
+                                 TemperatureGradient = 50}
+
+hts3 = HeatTreatmentSegment:new{ EndTemperature = range_hts2, 
+                                 Duration = 3600}
+
+hts4 = HeatTreatmentSegment:new{ EndTemperature = 25, 
+                                 TemperatureGradient = 6 }
+
+hts5 = HeatTreatmentSegment:new{ EndTemperature = 25, 
+                                 Duration = 3600}
+
+heatTreatment_01.Segments = {hts1,hts2,hts3,hts4,hts5}
+caseTemplate.heatTreatment[1] = heatTreatment_01
+
+project:create_cases(caseTemplate)
+```
+
+</details>
