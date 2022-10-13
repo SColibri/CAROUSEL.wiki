@@ -31,6 +31,38 @@ Please refer to the documentation for a complete list of all base functions that
 
 ## Base classes
 #### AMRange
+AMRange specifies a ranged value and it can be initialized as follows:
+
+```lua
+range = AMRange:new{}
+range:add_range(1)
+range:add_range("1-5:1")
+range:add_range({1,2,3,4,5})
+```
+
+AMRange will output the following discrete values; 1,1,2,3,4,5,1,2,3,4,5
+
+AMRange is intended to be used instead of a numeric value for templated objects, for example:
+
+```lua
+
+range = AMRange:new{}
+range:add_range({1,2,30})
+
+range2 = AMRange:new{}
+range2:add_range(1-5:1)
+
+-- create new case and use as template, NOTE: you cannot save templated objects e.i objects with ranged values
+local caseTemplate = Case:new{Name = ""}
+caseTemplate:find_composition_ByName("element1").value = range
+caseTemplate:find_composition_ByName("element2").value = range
+caseTemplate:find_composition_ByName("element3").value = range2
+caseTemplate:find_composition_ByName("element4").value = 50
+
+-- use template on any function that accepts object templates e.g:
+project:create_cases(caseTemplate)
+
+```
 
 #### Project
 The project level is the highest level of the hierarchy, any modification on this level will cause all lower nodes to reset and delete al dependent data, since the configuration on the top level changed, all dependent nodes need to restart the simulation.
