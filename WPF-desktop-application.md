@@ -1,4 +1,12 @@
 # WPF desktop application
+The WPF desktop application serves as the user interface for interacting with the 
+framework on Windows operating systems. It provides a graphical user interface (GUI) 
+that offers all the visual components, while the core implementation handles the 
+communication and scripts necessary to interact with the external CALPHAD software. 
+This separation of concerns helps to ensure that the framework can be used easily and 
+effectively, without requiring users to have extensive technical knowledge or expertise.
+By providing a clear and intuitive interface, the WPF desktop application allows users 
+to focus on their materials and systems, rather than struggling with technical details.
 
 ## Main window
 
