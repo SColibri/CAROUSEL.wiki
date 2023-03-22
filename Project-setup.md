@@ -5,6 +5,7 @@ This project was built using cmake and visual studio. I will describe how to set
 - CMake: Project is managed using [CMake](https://cmake.org/).
 - git: Clone the project using [git](https://git-scm.com/downloads).
 - gcc compiler: Use any compiler you like, you can find some options [here](https://www.mingw-w64.org/downloads/).
+- sshlib: Networking capabilities require ssh communication (optional only if networking is not needed)
 
 ### gcc compiler using MSYS2
 Depending on which tool you have installed, you might want to read the installation instructions for compiling c++ code. For the case of MYSYS2 after installation, we want to add a gcc compiler to the tool set using the MYSYS2 commandline as specified in [this example](https://www.msys2.org/).
@@ -32,6 +33,22 @@ And the following individual components are needed for compiling the projects:<b
 
 #### Note
 You can use the latest version of Windows 10 SDK, but do not replace it with the Windows 11 SDK, since it does not contain the atl library, and this might cause the compiler to show the error stating that the atl library was not found.
+
+## sshlib
+[SSHlib](https://www.libssh.org/), also known as libssh, is a C library that provides SSH client and server functionality. It allows applications to establish SSH connections to remote machines, authenticate users using various authentication methods, and perform secure file transfers and remote execution of programs over SSH.
+
+### Windows
+To install sshlib on windows we have to follow these steps:
+
+|Action|Description|
+|||
+|Git clone vcpkg|https://github.com/microsoft/vcpkg.git|
+|Run bootstrap-vcpkg.sh|Prepares vcpkg for installation|
+|Run vcpkg.exe|Use the parameters "integrate install", after running it shoud give an output with a toolchain file path e.g. "-DCMAKE_TOOLCHAIN_FILE="|
+|Install sshlib| using the command ```./vcpkg install libssh:x64-windows``` |
+
+You can find more information about vcpkg [here](https://learn.microsoft.com/en-us/vcpkg/).
+
 
 
 
