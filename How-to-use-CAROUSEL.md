@@ -30,7 +30,7 @@ to focus on their materials and systems, rather than struggling with technical d
 | 5 | The tree view is a hierarchical representation of the selected project, which displays the various elements of the project in a tree-like structure. The tree view allows users to navigate through the different levels of the project, accessing and modifying various components as needed. |
 | 6 | The main working area is the central space where the primary views of the application are displayed. This is where the main views are loaded, providing users with the primary interface for interacting with the application. |
 
-## Initial setup
+### Initial setup
 
 Since the framework depends on external CALPHAD software to function, it is necessary to follow these steps to ensure a successful setup. 
 These steps can be found under the "Window Element 1" menu, which is accessible from the main application menu. 
