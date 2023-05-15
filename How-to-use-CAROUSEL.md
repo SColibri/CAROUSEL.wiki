@@ -58,38 +58,9 @@ modifying their properties.
 After setting the database paths, additional options and settings related to running simulations and building 
 scripts become available within the application.
 
-## Scripting
+### Scripting
 
-Scripting is a powerful automation tool that can help users to optimize 
-their workflows and perform complex simulations and calculations more 
-efficiently. However, like any scripting tool, it requires users to learn 
-the basic commands and syntax in order to use it effectively. By familiarizing 
-themselves with the scripting language and its capabilities, users can create 
-custom scripts that automate repetitive tasks, perform advanced calculations, 
-and integrate with other software and tools. To get started with scripting in 
-the framework, users can refer to the comprehensive scripting guide available 
-in the wiki, which provides detailed information on the scripting language, 
-examples of common scripts, and best practices for scripting within the 
-framework.
-
-To start scripting, users have two options: they can either open an existing script 
-or create a new one. When creating a new script, the framework provides a starting 
-template that loads all the basic elements needed for scripting and also includes a 
-line of code that creates a new project. These options are available under the Window 
-Element 3, which can be accessed from the main menu or toolbar. Additionally, class and
-other scripting element information is displayed under the information tab located within 
-the window element 4.
-
-<img src="img/NewScriptWindow.png" alt="alt text" style="display:block;margin:auto;width:70%;"></img>
-
-Once a script has been created, it can be executed by clicking on the Run button, 
-which is located within the scripting interface under the Window Element 3. As the 
-script is running, users can monitor its progress and receive feedback on its status 
-by selecting the Output tab, which is located within Window Element 7. This tab displays
-additional callback information that can be used to track the script's progress and 
-identify any errors or issues that may arise during execution. If needed, users can also 
-stop the script at any time by clicking on the Stop button, which is located next to the 
-Run button within the scripting interface.
+The GUI offers options to open, run, edit, and execute scripts. More information on scripting can be found in the Scripting section.
 
 ### Key Charting elements
 
@@ -114,6 +85,16 @@ among other information.
 
 
 ## Scripting
+
+Scripting is a powerful automation tool that can help users to automatize their workflows and perform complex simulations and calculations more 
+efficiently. However, like any scripting tool, it requires users to learn the basic commands and syntax in order to use it effectively. The following documentation will help the users in familiarizing themselves with the scripting languages and its capabilities. It gives also instructions on how to create customized scripts that automate repetivite tasks, perform advanced calculations. and integrate other software and tools.
+
+To start scripting, users have two options: they can either open an existing script or create a new one. When creating a new script, the framework provides a starting template that loads all the basic elements needed for scripting and also includes a line of code that creates a new project. These options are available under the Window Element 3, which can be accessed from the main menu or toolbar. Additionally, class and other scripting element information is displayed under the information tab located within the Window Element 4.
+
+<img src="img/NewScriptWindow.png" alt="alt text" style="display:block;margin:auto;width:70%;"></img>
+
+Once a script has been created, it can be executed by clicking on the Run button, which is located within the scripting interface under the Window 
+Element 3. As the script is running, users can monitor its progress and receive feedback on its status by selecting the Output tab, which is located within Window Element 7. This tab displaysadditional callback information that can be used to track the script's progress and identify any errors or issues that may arise during execution. If needed, users can also stop the script at any time by clicking on the Stop button, which is located next to the Run button within the scripting interface.
 
 LUA scripting is used for extending functionality to the framework and give more freedom to the user. The framework loads a library written in LUA, where all base functions and classes are defined, and therefore all scripts should begin by using the following statement:
 
