@@ -113,7 +113,7 @@ among other information.
 <img src="img/ProjectMapExample.png" alt="alt text" style="display:block;margin:auto;width:70%;"></img>
 
 
-### Scripting
+## Scripting
 
 LUA scripting is used for extending functionality to the framework and give more freedom to the user. The framework loads a library written in LUA, where all base functions and classes are defined, and therefore all scripts should begin by using the following statement:
 
@@ -123,7 +123,7 @@ require"AMFramework"
 
 Warning: Functions and classes can be overwritten by the user using LUA scripting, and it is important to note that this can modify the core functionality of the framework.
 
-#### Index
+### Index
 
 - [Base functions](#base-classes)
 - [Base classes](#base-classes)
@@ -144,8 +144,8 @@ Warning: Functions and classes can be overwritten by the user using LUA scriptin
 #### Base functions
 Please refer to the documentation for a complete list of all base functions that are available.
 
-#### Base classes
-###### AMRange
+### Base classes
+##### AMRange
 AMRange specifies a ranged value and it can be initialized as follows:
 
 ```lua
@@ -179,7 +179,7 @@ project:create_cases(caseTemplate)
 
 ```
 
-##### Project
+#### Project
 The project level is the highest level of the hierarchy, any modification on this level will cause all lower nodes to reset and delete al dependent data, since the configuration on the top level changed, all dependent nodes need to restart the simulation.
 
 Creating a new project:
@@ -284,7 +284,7 @@ Project:get_heat_treatments()
 ```
 </details>
 
-##### Elements
+#### Elements
 Element objects contain the element names that are available from the databases that have been used. Al elements are assigned a unique identifier once they are loaded.
 
 Using an element Object:
@@ -316,17 +316,17 @@ element = Element:new {Name = "AL"}
 
 </details>
 
-##### ActivePhases
-##### Case
-##### ElementComposition
-##### ScheilConfiguration
-##### EquilibriumConfiguration
-##### PrecipitationPhases
-##### PrecipitationDomain
-##### HeatTreatment
-##### HeatTreatmentSegment
+#### ActivePhases
+#### Case
+#### ElementComposition
+#### ScheilConfiguration
+#### EquilibriumConfiguration
+#### PrecipitationPhases
+#### PrecipitationDomain
+#### HeatTreatment
+#### HeatTreatmentSegment
 
-### Scripting examples
+## Scripting examples
 <details>
 <summary>Configure databases</summary>
 
